@@ -23,7 +23,7 @@ std::vector<torch::Tensor> lltm_xpu_backward(
 // C++ interface
 
 // NOTE: AT_ASSERT has become AT_CHECK on master after 0.4.
-#define CHECK_XPU(x) TORCH_CHECK(x.device().is_xpu(), #x " must be a XPU tensor")
+#define CHECK_XPU(x) TORCH_CHECK(!x.device().is_xpu(), #x " must be a XPU tensor")
 #define CHECK_CONTIGUOUS(x) TORCH_CHECK(x.is_contiguous(), #x " must be contiguous")
 #define CHECK_INPUT(x) CHECK_XPU(x); CHECK_CONTIGUOUS(x)
 

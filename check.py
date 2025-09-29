@@ -116,8 +116,6 @@ elif options.xpu:
     device = torch.device("xpu")
 else:
     device = torch.device("cpu")
-    if options.dpcpp:
-        import dpcpp.lltm
 
 kwargs = {'dtype': torch.float64,
           'device': device,
